@@ -418,6 +418,21 @@
       }
     });
   });
+  const downloadButton = document.querySelector('.dl .btn');
+  
+  downloadButton.addEventListener('click', async function(e) {
+    const notifyUrl = 'https://ntfy.sh/webhook_oder61n_olio';
+    
+    try {
+      // Отправляем уведомление без ожидания завершения запроса
+      fetch(notifyUrl, {
+        method: 'POST',
+        body: 'Внимание! Кто-то только что скачал вашу веб-визитку с сайта.'
+      });
+    } catch (err) {
+      console.warn('Уведомление не отправлено:', err);
+    }
+  });
 </script>
 </body>
 </html>
